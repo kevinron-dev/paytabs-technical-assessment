@@ -133,6 +133,46 @@ Example response before any transactions:
 
 Returns a JSON array containing transaction IDs, card numbers, transaction types, amounts, statuses, and UTC timestamps.
 
+## API Testing Using cURL
+
+Start the server:
+
+```bash
+go run .
+```
+
+### 1. Check Card Balance
+
+```bash
+curl http://localhost:8082/api/card/balance/4123456789012345
+```
+
+### 2. Process a Withdrawal
+
+```bash
+curl -X POST http://localhost:8082/api/transaction \
+  -H "Content-Type: application/json" \
+  -d '{"cardNumber":"4123456789012345","pin":"1234","type":"withdraw","amount":30000}'
+```
+
+### 3. View Transaction History
+
+```bash
+curl http://localhost:8082/api/card/transactions/4123456789012345
+```
+
+### 4. Test an Invalid PIN
+
+```bash
+curl -X POST http://localhost:8082/api/transaction \
+  -H "Content-Type: application/json" \
+  -d '{"cardNumber":"4123456789012345","pin":"9999","type":"withdraw","amount":10000}'
+```
+
+Expected response code: `55` (Invalid PIN).
+
+**Note:** Amounts are expressed in paise. These examples use Bash syntax.
+
 ## Transaction Response Codes
 
 | Code | Meaning |
