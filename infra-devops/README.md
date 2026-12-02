@@ -260,3 +260,20 @@ infra-devops/
 ## Conclusion
 
 The assessment demonstrates Linux administration, SSH hardening, Nginx hosting, infrastructure metrics collection, Prometheus alert evaluation, troubleshooting, Bash automation, and container deployment in a local WSL2 environment.
+
+## Evidence & Verification
+
+The following screenshots demonstrate the infrastructure configuration, deployment, monitoring, and testing performed for this assessment.
+
+| # | Evidence | Screenshot |
+|---|---|---|
+| 1 | Nginx service running | [View](evidence/01-nginx-running.png) |
+| 2 | Successful HTTP response from Nginx | [View](evidence/02-nginx-http-response.png) |
+| 3 | SSH hardening and key-based authentication | [View](evidence/03-ssh-hardening.png) |
+| 4 | Configured UFW firewall rules (inactive in WSL2) | [View](evidence/04-firewall-rules.png) |
+| 5 | Prometheus monitoring targets | [View](evidence/05-prometheus-targets.png) |
+| 6 | Nginx failure alert firing | [View](evidence/06-nginx-alert.png) |
+| 7 | System health monitoring script output | [View](evidence/07-healthcheck-output.png) |
+| 8 | Docker Nginx deployment and HTTP response | [View](evidence/08-docker-container.png) |
+
+**Environment note:** Testing was performed using Ubuntu 26.04.1 under WSL2 and Docker Desktop. UFW rules were configured but not activated in WSL2; active firewall enforcement was not demonstrated.
